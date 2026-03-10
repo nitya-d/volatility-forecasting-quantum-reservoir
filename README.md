@@ -1,6 +1,12 @@
 # Quantum Reservoir Computing for Swaption Volatility Forecasting
 
-> **TLDR**: A photonic Quantum Reservoir Computer (10 modes, 5 photons) beats an LSTM baseline by 19% on swaption implied-volatility surface forecasting (QLIKE 0.000879 vs 0.001081). Under hardware-realistic noise the advantage narrows to parity, but all noisy profiles still outperform MLP by >3×.
+> **TLDR**
+>
+> Photonic Quantum Reservoir Computing benchmarked against classical ML
+> (MLP, LSTM) for swaption volatility surface forecasting.
+>
+> The QRC model improves QLIKE by **19% vs LSTM in perfect simulation**
+> and remains competitive under hardware-realistic noise.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red) ![Perceval](https://img.shields.io/badge/Perceval-1.1-blueviolet) ![MerLin](https://img.shields.io/badge/MerLin-0.3-blueviolet) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.0+-orange) ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -16,7 +22,7 @@
 *6 test days × 224 instruments. QLIKE = ratio − ln(ratio) − 1 (lower is better).*
 
 ## Contents:
-[Motivation](#motivation) · [Quick Start](#quick-start) · [Repository Structure](#repository-structure) · [Literature](#literature--background) · [Approach](#approach) · [Results](#results) · [Planned Work](#planned-work) · [Skills & Techniques](#skills--techniques)
+[Motivation](#motivation) · [Quick Start](#quick-start) · [Repository Structure](#repository-structure) · [Literature](#literature--background) · [Approach](#approach) · [Empirical Results](#empirical-results) · [Planned Work](#planned-work) · [Reproducibility](#reproducibility) · [Skills & Techniques](#skills--techniques)
 
 ---
 
@@ -151,7 +157,7 @@ Raw Perceval `Processor` objects are used (MerLin's `QuantumLayer` bypasses nois
 
 ---
 
-## Results
+## Empirical Results
 
 ### Test Performance (6 days × 224 instruments)
 
@@ -180,6 +186,14 @@ All three noisy QRC profiles cluster at QLIKE 0.0011–0.0013 — essentially th
 
 > With only 6 test days, these results are indicative rather than statistically conclusive. See [04_QRC_Noisy_vs_Perfect.ipynb](notebooks/04_QRC_Noisy_vs_Perfect.ipynb) for per-day breakdowns and visualisations.
 
+### Limitations
+
+- Dataset is synthetic (Quandela challenge dataset)
+- Test set contains only 6 days, limiting statistical power
+- Photonic circuits simulated classically rather than executed on hardware
+
+Future work focuses on validation using real market volatility data.
+
 ---
 
 ## Planned Work
@@ -205,6 +219,17 @@ All three noisy QRC profiles cluster at QLIKE 0.0011–0.0013 — essentially th
 - Explore **temporal pooling** — varying the number of memory steps (currently 3) as a hyperparameter
 - Compare Perceval/MerLin photonic QRC with gate-based QRC implementations (Qiskit, PennyLane) to isolate the contribution of photonic nonlinearity
 - Profile simulation time vs circuit size to identify practical scaling limits for classical simulation and where QPU handoff becomes necessary
+
+---
+
+## Reproducibility
+
+All experiments are fully reproducible.
+
+- Random seeds fixed for model training and reservoir generation
+- Preprocessed datasets stored in `data/`
+- Trained model weights saved in `models/`
+- All figures generated directly from the notebooks
 
 ---
 
