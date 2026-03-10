@@ -35,8 +35,8 @@ This project asks: **can a photonic QRC beat classical baselines on a realistic 
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/quantum_hackathon_options_pricing.git
-cd quantum_hackathon_options_pricing
+git clone https://github.com/nitya-d/volatility-forecasting-quantum-reservoir.git
+cd volatility-forecasting-quantum-reservoir
 python -m venv .venv
 
 # Activate:
